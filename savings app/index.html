@@ -1,164 +1,356 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8" />
-    <title>Save Money</title>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Save — Learn to Build Wealth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
 
-    <link
-      rel="stylesheet"
-      href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
-      integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T"
-      crossorigin="anonymous"
-    />
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-brand">💰 SMART SAVE</div>
+    <div class="nav-links">
+      <a href="#learn">Learn</a>
+      <a href="#calculators">Calculate</a>
+      <a href="#game">Play</a>
+      <a href="#etf">ETFs</a>
+    </div>
+  </nav>
 
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-
-  <body>
-    <!-- PARALEX SECTION PIC -->
-    <div class="savepic1">
-      <div class="ptext">
-        <span class="border">
-          SMART SAVE
-        </span>
+  <!-- HERO -->
+  <section id="hero" class="hero">
+    <canvas id="heroCanvas"></canvas>
+    <div class="hero-content">
+      <div class="hero-badge">The #1 Way to Build Wealth</div>
+      <h1 class="hero-title">Make Your Money<br><span class="highlight">Work For You</span></h1>
+      <p class="hero-sub">Master compound interest and ETFs with interactive calculators and a 3D game that makes wealth-building addictive.</p>
+      <div class="hero-cta">
+        <a href="#calculators" class="btn-primary">Start Calculating</a>
+        <a href="#game" class="btn-secondary">Play the Game</a>
       </div>
     </div>
+  </section>
 
-    <!-- PARALEX SECTION PIC -->
+  <!-- LEARN -->
+  <section id="learn" class="section">
+    <div class="container">
+      <h2 class="section-title">The Rules of the Rich</h2>
+      <p class="section-sub">Three concepts that separate those who build wealth from those who don't.</p>
+      <div class="cards-grid">
 
-    <div class="jumbotron jum-header">
-      <h1 class="display-4">SAVE SMART!</h1>
-      <p class="lead">
-        Lifes makes more sense when you have more cents!
-      </p>
-      <hr class="my-4" />
-      <p>
-        Use this app to save more money, we help calculate the percentages you
-        want or need to save to reach your financial goal.
-      </p>
-      <!-- <a class="btn btn-primary btn-lg" href="#" role="button">Learn more</a> -->
-    </div>
+        <div class="card card-glow">
+          <div class="card-icon">📈</div>
+          <h3>Compound Interest</h3>
+          <p>Einstein called it the 8th wonder of the world. Your money earns interest, then that interest earns interest — exponential growth that rewards patience.</p>
+          <div class="formula">A = P(1 + r/n)<sup>nt</sup></div>
+          <p class="formula-exp">P = Principal &nbsp;|&nbsp; r = Rate &nbsp;|&nbsp; n = Compounds/yr &nbsp;|&nbsp; t = Years</p>
+        </div>
 
-    <!-- title heading  -->
+        <div class="card card-glow">
+          <div class="card-icon">🏦</div>
+          <h3>ETFs — Index Funds</h3>
+          <p>Exchange Traded Funds let you own a slice of hundreds of companies at once. The S&amp;P 500 has averaged <strong>~10% annually</strong> since 1957. No stock picking needed.</p>
+          <div class="etf-examples">
+            <span class="etf-tag">VOO</span>
+            <span class="etf-tag">QQQ</span>
+            <span class="etf-tag">VTI</span>
+            <span class="etf-tag">SPY</span>
+            <span class="etf-tag">BND</span>
+          </div>
+        </div>
 
-    <section class="section-1">
-      <h1 class="hea">SAVE SMART</h1>
+        <div class="card card-glow">
+          <div class="card-icon">⚡</div>
+          <h3>The Rule of 72</h3>
+          <p>Divide 72 by your interest rate to find how many years to double your money. At 7% market returns, your money doubles every <strong>~10 years</strong>.</p>
+          <div class="rule72-demo">
+            <div class="rule72-calc">72 ÷ <span id="rule72Rate">7</span>% = <span id="rule72Years">10.3</span> years to double</div>
+            <input type="range" id="rule72Slider" min="1" max="30" value="7" class="slider">
+            <div class="slider-labels"><span>1%</span><span>30%</span></div>
+          </div>
+        </div>
 
-      <!-- percentage of how much of check to save html below -->
-
-      <h4>What percentage of your check would you like to save?</h4>
-
-      <!-- check amount  -->
-      <div>
-        <input class="in" type="number" pattern="^[0-9]*$" /> Monthly Income
-      </div>
-
-      <!-- percantage of check  -->
-      <div>
-        <input class="on" type="number" pattern="^[0-9]*$" /> Percantge wanting
-        to Save
-      </div>
-
-      <div>
-        <button class="btn1">CALCULATE</button>
-      </div>
-      <div>
-        <p id="demo">total amount</p>
-      </div>
-    </section>
-
-    <br />
-
-    <!-- percentage of how much of check to save html above  -->
-
-    <!-- PARALEX SECTION PIC -->
-    <div class="savepic2">
-      <div class="ptext">
-        <span class="border">
-          SMART SAVE
-        </span>
       </div>
     </div>
+  </section>
 
-    <!-- PARALEX SECTION PIC -->
+  <!-- CALCULATORS -->
+  <section id="calculators" class="section section-dark">
+    <div class="container">
+      <h2 class="section-title">Your Financial Calculators</h2>
+      <p class="section-sub">Follow the steps in order — each one builds on the last.</p>
 
-    <!-- amount youll need per month to reach goal section below  -->
-
-    <section class="section-2">
-      <h4 class="section2-hea">
-        INPUT YOUR GOAL AMOUNT AND THE TIME FRAME BELOW
-      </h4>
-
-      <!-- goal amount of how much youll need to save monthly  -->
-      <div>
-        <input class="goal" type="number" pattern="^[0-9]*$" /> Goal Amount
-      </div>
-      <div>
-        <input class="time" type="number" pattern="^[0-9]*$" /> Months til goal
-      </div>
-
-      <div>
-        <button class="btn2">CALCULATE</button>
+      <div class="journey-bar">
+        <div class="j-step" id="js1"><span class="j-num">01</span><span class="j-label">How much<br>to save?</span></div>
+        <div class="j-arrow">→</div>
+        <div class="j-step" id="js2"><span class="j-num">02</span><span class="j-label">Pick<br>a goal</span></div>
+        <div class="j-arrow">→</div>
+        <div class="j-step" id="js3"><span class="j-num">03</span><span class="j-label">How<br>long?</span></div>
+        <div class="j-arrow">→</div>
+        <div class="j-step" id="js4"><span class="j-num">04</span><span class="j-label">Invest<br>it</span></div>
+        <div class="j-arrow">→</div>
+        <div class="j-step j-goal"><span class="j-num">💰</span><span class="j-label">Financial<br>Freedom</span></div>
       </div>
 
-      <div>
-        <p id="outputForMonthlySavings">total amount</p>
-      </div>
-    </section>
-    <br />
+      <div class="calc-grid">
 
-    <!-- PARALEX SECTION PIC -->
-    <div class="savepic3">
-      <div class="ptext">
-        <span class="border">
-          SMART SAVE
-        </span>
+        <!-- Calc 1 -->
+        <div class="calc-card calc-step-1" id="calc1">
+          <div class="step-accent s1"></div>
+          <div class="calc-header">
+            <span class="calc-num">01</span>
+            <h3>Paycheck Saver</h3>
+          </div>
+          <p class="calc-desc">How much of your paycheck should you save each month?</p>
+          <div class="input-group">
+            <label>Monthly Income</label>
+            <div class="input-wrap"><span class="prefix">$</span><input class="in" type="number" placeholder="3000"></div>
+          </div>
+          <div class="input-group">
+            <label>Savings Rate</label>
+            <div class="input-wrap"><input class="on" type="number" placeholder="20"><span class="suffix">%</span></div>
+          </div>
+          <button class="btn-calc btn1">Calculate →</button>
+          <div id="demo" class="calc-result"></div>
+          <div id="nudge1" class="calc-nudge hidden">
+            <span class="nudge-arrow">↓</span>
+            <span>Now set a goal — how much do you want to save up? <strong>Step 02 →</strong></span>
+          </div>
+        </div>
+
+        <!-- Calc 2 -->
+        <div class="calc-card calc-step-2" id="calc2">
+          <div class="step-accent s2"></div>
+          <div class="calc-header">
+            <span class="calc-num">02</span>
+            <h3>Goal Planner</h3>
+          </div>
+          <p class="calc-desc">How much do you need to save monthly to reach your goal?</p>
+          <div class="input-group">
+            <label>Goal Amount</label>
+            <div class="input-wrap"><span class="prefix">$</span><input class="goal" type="number" placeholder="50000"></div>
+          </div>
+          <div class="input-group">
+            <label>Months to Reach It</label>
+            <div class="input-wrap"><input class="time" type="number" placeholder="36"><span class="suffix">mo</span></div>
+          </div>
+          <button class="btn-calc btn2">Calculate →</button>
+          <div id="outputForMonthlySavings" class="calc-result"></div>
+          <div id="nudge2" class="calc-nudge hidden">
+            <span class="nudge-arrow">↓</span>
+            <span>Use your income to see exactly how long it takes. <strong>Step 03 →</strong></span>
+          </div>
+        </div>
+
+        <!-- Calc 3 -->
+        <div class="calc-card calc-step-3" id="calc3">
+          <div class="step-accent s3"></div>
+          <div class="calc-header">
+            <span class="calc-num">03</span>
+            <h3>Time to Freedom</h3>
+          </div>
+          <p class="calc-desc">How long until you reach your savings goal?</p>
+          <div class="input-group">
+            <label>Savings Rate</label>
+            <div class="input-wrap"><input class="percentOfCheck" type="number" placeholder="20"><span class="suffix">%</span></div>
+          </div>
+          <div class="input-group">
+            <label>Monthly Income</label>
+            <div class="input-wrap"><span class="prefix">$</span><input class="checkAmount" type="number" placeholder="3000"></div>
+          </div>
+          <div class="input-group">
+            <label>Your Goal</label>
+            <div class="input-wrap"><span class="prefix">$</span><input class="goalAmount" type="number" placeholder="50000"></div>
+          </div>
+          <button class="btn-calc btn3">Calculate →</button>
+          <div id="amountOfMonths" class="calc-result"></div>
+          <div id="bridge" class="calc-nudge hidden">
+            <span class="nudge-arrow">↓</span>
+            <span>You know the timeline — now see what happens if you <strong>invest</strong> that money. <strong>Step 04 →</strong></span>
+          </div>
+        </div>
+
+        <!-- Calc 4: Compound Interest (NEW) -->
+        <div class="calc-card calc-featured" id="calc4">
+          <div class="step-accent s4"></div>
+          <div class="calc-header">
+            <span class="calc-num">04</span>
+            <h3>Compound Interest <span class="badge-new">NEW</span></h3>
+          </div>
+          <p class="calc-desc">Pick a real ETF and watch compound interest do its thing.</p>
+
+          <div class="input-group">
+            <label>Choose an ETF <span class="label-hint">(sets the return rate)</span></label>
+            <div class="etf-presets">
+              <button class="etf-preset" data-rate="10.5" data-name="VOO" data-full="S&amp;P 500">VOO<br><small>10.5%</small></button>
+              <button class="etf-preset" data-rate="13"   data-name="QQQ" data-full="NASDAQ-100">QQQ<br><small>13%</small></button>
+              <button class="etf-preset" data-rate="9.5"  data-name="VTI" data-full="Total Market">VTI<br><small>9.5%</small></button>
+              <button class="etf-preset" data-rate="4"    data-name="BND" data-full="Total Bond">BND<br><small>4%</small></button>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label>Starting Amount <span class="label-hint">(optional)</span></label>
+            <div class="input-wrap"><span class="prefix">$</span><input id="ciPrincipal" type="number" placeholder="0"></div>
+          </div>
+          <div class="input-group">
+            <label>Monthly Contribution</label>
+            <div class="input-wrap"><span class="prefix">$</span><input id="ciMonthly" type="number" placeholder="500"></div>
+          </div>
+          <div class="input-group">
+            <label>Annual Return <span class="label-hint">(auto-set by ETF above)</span></label>
+            <div class="input-wrap"><input id="ciRate" type="number" placeholder="10.5" value="10.5"><span class="suffix">%</span></div>
+          </div>
+          <div class="input-group">
+            <label>Years</label>
+            <div class="input-wrap"><input id="ciYears" type="number" placeholder="30"><span class="suffix">yrs</span></div>
+          </div>
+          <button class="btn-calc btn-compound" id="btnCompound">Calculate →</button>
+          <div id="compoundResult" class="calc-result">
+            <div id="compoundBreakdown"></div>
+          </div>
+        </div>
+
       </div>
     </div>
+  </section>
 
-    <!-- PARALEX SECTION PIC -->
+  <!-- GAME -->
+  <section id="game" class="section">
+    <div class="container">
+      <h2 class="section-title">Compound Quest</h2>
+      <p class="section-sub">Move your mouse to control the vault. Catch ETF coins to build your portfolio. Dodge the red inflation balls — 30 seconds = 30 years of investing.</p>
 
-    <!-- Months itll take to reach goal code below -->
+      <div class="game-wrapper">
+        <div class="game-hud">
+          <div class="hud-item">
+            <span class="hud-label">Portfolio</span>
+            <span id="hudCaught" class="hud-value">$0</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">With 7% ETF Returns</span>
+            <span id="hudCompound" class="hud-value green">$0</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Year</span>
+            <span id="hudYear" class="hud-value">0 / 30</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Score</span>
+            <span id="hudScore" class="hud-value gold">0</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Combo</span>
+            <span id="hudCombo" class="hud-value">0</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Best</span>
+            <span id="hudHighScore" class="hud-value gold">—</span>
+          </div>
+        </div>
 
-    <section class="section-3">
-      <h4 class="section3-hea">
-        How long it'll take
-      </h4>
+        <div class="game-container">
+          <canvas id="gameCanvas"></canvas>
 
-      <div>
-        <input class="percentOfCheck" type="number" pattern="^[0-9]*$" />
-        Percent
-      </div>
-      <div>
-        <input class="checkAmount" type="number" pattern="^[0-9]*$" /> Monthly
-        Income
-      </div>
-      <div>
-        <input class="goalAmount" type="number" pattern="^[0-9]*$" /> Goal
-        Amount
-      </div>
+          <!-- Start overlay -->
+          <div id="gameOverlay" class="game-overlay">
+            <div class="game-start-screen">
+              <h3>💰 COMPOUND QUEST</h3>
+              <p>Move your mouse to steer the vault.<br>
+              <span class="coin-legend gold-coin">ETF coins</span> = gains — catch 5 in a row for <strong style="color:var(--gold)">2× points!</strong><br>
+              <span class="coin-legend red-coin">Inflation balls</span> = shrinks your vault — dodge them!</p>
+              <div class="game-input-group">
+                <label>Starting Investment</label>
+                <div class="input-wrap"><span class="prefix">$</span><input id="gameStartAmount" type="number" value="1000" min="100"></div>
+              </div>
+              <button id="startGameBtn" class="btn-primary">Start Game — Year 0</button>
+            </div>
+          </div>
 
-      <div>
-        <button class="btn3">CALCULATE</button>
-      </div>
+          <!-- End overlay -->
+          <div id="gameEndScreen" class="game-overlay hidden">
+            <div class="game-end-content">
+              <h3>🎉 30 Years Later...</h3>
+              <div id="endStats"></div>
+              <div class="end-buttons">
+                <button id="restartBtn" class="btn-primary">Play Again</button>
+                <a href="#calculators" class="btn-secondary">Try Calculators</a>
+              </div>
+            </div>
+          </div>
+        </div>
 
-      <div>
-        <p id="amountOfMonths">total amount of months</p>
-      </div>
-    </section>
-    <br />
-
-    <!-- PARALEX SECTION PIC -->
-    <div class="savepic4">
-      <div class="ptext">
-        <span class="border">
-          SMART SAVE
-        </span>
+        <!-- Legend -->
+        <div class="game-legend">
+          <span><span class="legend-dot gold"></span> VOO (S&amp;P 500) +$100</span>
+          <span><span class="legend-dot blue"></span> QQQ (NASDAQ) +$150</span>
+          <span><span class="legend-dot green"></span> VTI (Total Mkt) +$80</span>
+          <span><span class="legend-dot gray"></span> BND (Bonds) +$50</span>
+          <span><span class="legend-dot red"></span> Inflation −$80</span>
+        </div>
       </div>
     </div>
+  </section>
 
-    <!-- PARALEX SECTION PIC -->
+  <!-- ETF COMPARE -->
+  <section id="etf" class="section section-dark">
+    <div class="container">
+      <h2 class="section-title">ETF Showdown</h2>
+      <p class="section-sub">$10,000 invested 30 years ago would be worth... (historical averages)</p>
 
-    <script src="app.js"></script>
-  </body>
+      <div class="etf-grid">
+        <div class="etf-card">
+          <div class="etf-ticker">VOO / SPY</div>
+          <div class="etf-name">S&P 500</div>
+          <div class="etf-return">~10.5% avg/yr</div>
+          <div class="etf-value" id="etfVOO">—</div>
+          <div class="etf-bar-wrap"><div class="etf-bar" style="--pct: 78%"></div></div>
+          <p class="etf-desc">500 largest US companies. The gold standard of passive investing. Low fees, maximum diversification.</p>
+        </div>
+        <div class="etf-card etf-top">
+          <div class="etf-ticker">QQQ</div>
+          <div class="etf-name">NASDAQ-100</div>
+          <div class="etf-return">~13% avg/yr</div>
+          <div class="etf-value" id="etfQQQ">—</div>
+          <div class="etf-bar-wrap"><div class="etf-bar" style="--pct: 100%"></div></div>
+          <p class="etf-desc">Top 100 non-financial Nasdaq companies. Tech-heavy. Higher risk, higher historical reward.</p>
+        </div>
+        <div class="etf-card">
+          <div class="etf-ticker">VTI</div>
+          <div class="etf-name">Total Market</div>
+          <div class="etf-return">~9.5% avg/yr</div>
+          <div class="etf-value" id="etfVTI">—</div>
+          <div class="etf-bar-wrap"><div class="etf-bar" style="--pct: 68%"></div></div>
+          <p class="etf-desc">The entire US stock market — 4,000+ companies. Maximum diversification, one fund.</p>
+        </div>
+        <div class="etf-card">
+          <div class="etf-ticker">BND</div>
+          <div class="etf-name">Total Bond</div>
+          <div class="etf-return">~4% avg/yr</div>
+          <div class="etf-value" id="etfBND">—</div>
+          <div class="etf-bar-wrap"><div class="etf-bar" style="--pct: 22%"></div></div>
+          <p class="etf-desc">US bond market. Lower returns but much lower volatility. Great for stability near retirement.</p>
+        </div>
+      </div>
+
+      <p class="etf-disclaimer">* Historical returns do not guarantee future results. Figures are approximate based on long-term historical averages. Not financial advice.</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-brand">💰 SMART SAVE</p>
+      <p class="footer-tagline">Life makes more sense when you have more cents.</p>
+      <p class="footer-disclaimer">For educational purposes only. Not financial advice. Consult a qualified financial advisor before investing.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="app.js"></script>
+  <script src="game.js"></script>
+</body>
 </html>
